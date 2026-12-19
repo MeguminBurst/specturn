@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>SpecTurn · 接口变更审查</title>
+    <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #5780f6;
+  outline-offset: 2px;
+}
+small,
+code,
+pre {
+  font-family: Consolas, monospace;
+}
+small {
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+.push {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  transition:
+    background 0.16s,
+    color 0.15s;
+}
+:root {
+  --line: #dbdedb;
+  --green: #164e43;
+  --muted: #686e6a;
+}
+body {
+  background: #f4f5f1;
+  color: #202d2a;
+}
+header {
+  background: #123b33;
+  color: white;
+}
+.bar,
+.intro,
+.pair,
+.filters,
+#chips,
+.topic,
+.nav,
+.bar strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+main {
+  width: min(1190px, 93%);
+  margin: auto;
+}
+.bar {
+  height: 74px;
+}
+.bar strong {
+  font: 700 23px Arial;
+  letter-spacing: -0.9px;
+}
+i {
+  font: 700 25px/32px Arial;
+  background: #bcf299;
+  color: #103d32;
+  width: 34px;
+  text-align: center;
+  border-radius: 8px;
+}
+.muted {
+  font: 11px Consolas;
+  letter-spacing: 1.8px;
+  color: #bccec8;
+  margin-left: 10px;
+}
+button,
+input {
+  padding: 9px 15px;
+  border-radius: 7px;
+}
+button:hover {
+  background: #dde7df;
+}
+header button:hover {
+  background: #ffffff20;
+}
+.solid,
+.solid:hover {
+  background: #c2f6a0;
+  color: #183c30;
+  font-weight: 700;
+}
+.intro,
+.filters,
+.topic,
+.nav {
+  justify-content: space-between;
+}
+.intro {
+  padding: 35px 0 32px;
+}
+.intro small {
+  color: #54716a;
+}
+h1 {
+  font-size: 32px;
+  margin: 3px 0 7px;
+  letter-spacing: -1px;
+}
+#summary {
+  color: var(--muted);
+}
+.pair {
+  max-width: 55%;
+}
+.pair button:not(#swap) {
+  border: 1px solid var(--line);
+  text-align: left;
+  background: white;
+  min-width: 175px;
+  max-width: 42%;
+  padding: 14px 18px;
+}
+.pair button:hover:not(#swap) {
+  border-color: var(--green);
+  box-shadow: 0 2px 10px #2341;
+}
+.pair b {
+  display: block;
+  margin-top: 4px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#swap {
+  font-size: 21px;
+  padding: 6px;
+}
+.filters {
+  margin-bottom: 14px;
+  gap: 6px;
+}
+#chips {
+  gap: 4px;
+}
+#chips button {
+  font-size: 13px;
+  font-weight: 600;
+}
+#chips [aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+#query {
+  border: 1px solid var(--line);
+  width: 235px;
+  background: #fff;
+}
+.split {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 8px 24px #23372e06;
+}
+aside {
+  max-height: clamp(475px, 59vh, 740px);
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+aside button {
+  padding: 17px 21px;
+  text-align: left;
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  border-bottom: 1px solid #e5e8e6;
+  overflow-wrap: anywhere;
+}
+aside button div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+aside [aria-current='true'] {
+  background: #ebf5ed;
+  box-shadow: inset 4px 0 var(--green);
+}
+aside button:hover {
+  background: #f2f8f3;
+}
+.flag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.break {
+  color: #a63625;
+  background: #ffe6df;
+}
+.review {
+  color: #89570c;
+  background: #fff0c9;
+}
+.info {
+  color: #1c5c56;
+  background: #d9efe9;
+}
+.field,
+.crumb {
+  color: var(--muted);
+  font:
+    13px/1.5 Consolas,
+    monospace;
+  display: block;
+}
+.field {
+  margin-top: 2px;
+}
+article {
+  padding: 28px 34px;
+  overflow: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-height: clamp(475px, 59vh, 740px);
+}
+.topic small,
+footer {
+  color: var(--muted);
+}
+h2 {
+  font-size: 23px;
+  margin: 14px 0 12px;
+}
+article code {
+  font-size: 16px;
+  font-weight: bold;
+}
+.crumb {
+  margin: 4px 0 19px;
+}
+.diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.snippet {
+  background: #fff3f0;
+  color: #853b28;
+  border-radius: 9px;
+  min-width: 0;
+  padding: 14px 17px;
+}
+.snippet + .snippet {
+  background: #edf7ee;
+  color: #19503d;
+}
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 170px;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 11px 0 0;
+}
+.advice {
+  margin: 22px 0;
+  background: #f6f6f3;
+  padding: 15px 18px;
+  border-radius: 9px;
+}
+.advice p {
+  margin-top: 5px;
+}
+.nav button {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}
+footer {
+  font-size: 12px;
+  padding: 16px 0;
+}
+#error {
+  color: #a63625;
+}
+@media (max-width: 790px) {
+  .bar {
+    gap: 1px;
+    height: 63px;
+  }
+  .muted {
+    display: none;
+  }
+  .bar strong {
+    font-size: 18px;
+    gap: 4px;
+  }
+  header button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  .intro,
+  .filters {
+    display: block;
+    padding: 18px 0 0;
+  }
+  .pair {
+    max-width: 100%;
+    margin-top: 15px;
+    justify-content: space-between;
+  }
+  .pair button:not(#swap) {
+    min-width: 0;
+    flex: 1;
+    padding: 10px;
+  }
+  #chips {
+    justify-content: space-between;
+  }
+  #chips button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  #query {
+    margin-top: 9px;
+    width: 100%;
+  }
+  .split {
+    display: block;
+  }
+  aside {
+    max-height: 230px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  article {
+    padding: 20px 15px;
+    max-height: none;
+  }
+  .snippet {
+    padding: 10px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .snippet small {
+    letter-spacing: 0;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong><i>⇄</i> SpecTurn</strong><span class="muted">API CHANGE REVIEW</span>
+        <div class="push"></div>
+        <button id="reset">恢复示例</button><button id="json">导出 JSON</button
+        ><button class="solid" id="md">↓　下载报告</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>RELEASE CHECK　 /　 OPENAPI 3</small>
+          <h1>接口变更审查</h1>
+          <span id="summary"></span>
+        </div>
+        <div class="pair">
+          <button id="left" title="载入基线 JSON"></button
+          ><button id="swap" aria-label="交换版本">⇄</button
+          ><button id="right" title="载入候选 JSON"></button>
+        </div>
+      </section>
+      <input type="file" accept=".json,application/json" hidden id="file" />
+      <div role="alert" id="error"></div>
+      <div class="filters">
+        <div id="chips"></div>
+        <input id="query" type="search" placeholder="搜索接口或字段…" aria-label="搜索接口或字段" />
+      </div>
+      <div class="split">
+        <aside id="list"></aside>
+        <article id="detail"></article>
+      </div>
+      <footer>
+        仅在本机处理 JSON　 ·　 点击版本卡片选择文件，或拖放到对应位置　 ·　
+        规则覆盖常见变化，合并前仍需复核
+      </footer>
+    </main>
+    <script>"use strict";(()=>{function ne(e){let t=r=>({200:{description:"OK",content:{"application/json":{schema:r}}}}),n={type:"string"},o={$ref:"#/components/schemas/Track"};return{openapi:"3.0.3",info:{title:"Soundwave API",version:e?"1.9.0":"1.8.0"},paths:{"/catalog/search":{get:{parameters:[{name:"kind",in:"query",schema:{type:"string",enum:e?["album","artist"]:["album","artist","track"]}},{name:"limit",in:"query",schema:{type:"integer",maximum:e?50:100}}],responses:t({type:"array",items:n})}},"/tracks/{id}":{parameters:[{in:"path",name:"id",required:!0,schema:n}],get:{responses:t(o)}},"/playlists":{post:{requestBody:{required:!0,content:{"application/json":{schema:{type:"object",required:e?["title","owner"]:["title"],properties:{title:n,owner:n}}}}},responses:t(n)}},"/radio":{get:{responses:e?{...t(n),429:{description:"Rate limited"}}:t(n)}},"/recent":{get:{parameters:e?[]:[{name:"cursor",in:"query",schema:n}],responses:t(n)}},...e?{"/lyrics":{get:{responses:t(n)}}}:{"/legacy/search":{get:{responses:t(n)}}}},components:{schemas:{Track:{type:"object",required:e?["id"]:["id","url"],properties:{id:n,url:n,status:{type:"string",enum:e?["live","draft","archived"]:["live","draft"]},...e?{cover:n}:{}}}}}}}var G=[ne(!1),ne(!0)];function te(e){let t=e;if(!/^3\.[01]\./.test(t?.openapi)||!t.paths||typeof t.paths!="object"||Array.isArray(t.paths))throw Error("请选择包含 paths 的 OpenAPI 3.0 或 3.1 JSON 文件");return t}var ce=["get","put","post","delete","patch","head","options","trace"],J=(e={},t={})=>Array.from(new Set([...Object.keys(e),...Object.keys(t)])).sort(),E=(e,t)=>e&&Object.hasOwn(e,t)?e[t]:void 0;function V(e,t){let n=new Set;for(;t?.$ref;){let o=t.$ref;if(!o.startsWith("#/")||n.has(o)||n.size>=64)return;n.add(o),t=o.substring(2).split("/").reduce((A,r)=>E(A,decodeURIComponent(r).replaceAll("~1","/").replaceAll("~0","~")),e)}return t}var re=e=>e.type==null?[]:[...new Set([...[e.type].flat(),...e.nullable?["null"]:[]])].sort(),R=(e,t)=>JSON.stringify(e)===JSON.stringify(t),F=(e,t)=>e.every(n=>t.some(o=>R(o,n)));function K(e,t){let n=te(e),o=te(t),A=[],r="GLOBAL",g=3e4;function O(f,b,d,p,w,c){if(A.length>=5e3)throw Error("差异过多，请拆分接口文件");A.push({rank:f,field:b,api:r,what:d,why:p,before:w,after:c})}let I=(f,b,d)=>O("review",f,"需要人工确认","请核对实际服务行为与客户端的解析方式。",b,d);function W(f,b,d){let p=V(n,f),w=V(o,b);if(!p||!w||[f,b].some(c=>c?.$ref&&Object.keys(c).some(s=>!["$ref","description","summary"].includes(s)))){O("review",d,"无法完整展开引用","检查外部引用、引用循环、并列约束或布尔 schema。工具只读取当前文件。",f,b);return}return[p,w]}function z(f,b,d,p,w=[]){if(--g<0)throw Error("超过 30,000 个 schema 节点，请拆分后重试");let c=W(f,b,d);if(!c)return;let[s,a]=c;if(w.some(([i,m])=>i===s&&m===a))return;if(w.length>64){I(d,f,b);return}let T=(i,m,k)=>z(i,m,k,p,[...w,c]),j=(i,m,k,q,v)=>{O(i?"break":"info",m,k,i?p?"兼容旧客户端提交的值，或先迁移所有调用方再收紧校验。":"维持原响应保证，或先让旧客户端能处理新的返回值。":"当前变更方向保留了已有约定。仍可补充边界测试。",q,v)};if(["oneOf","allOf","anyOf","not","if","prefixItems","contains","patternProperties"].some(i=>s[i]!==void 0||a[i]!==void 0)){I(d,s,a);return}let u=re(s),h=re(a),y=(i,m)=>!m.length||!!i.length&&i.every(k=>m.includes(k)||k==="integer"&&m.includes("number"));if(R(u,h)||j(p?!y(u,h):!y(h,u),d,"值类型变更",u.length?u:"任意",h.length?h:"任意"),(s.enum||a.enum)&&!(s.enum&&a.enum&&F(s.enum,a.enum)&&F(a.enum,s.enum))){let[i,m]=p?[s.enum,a.enum]:[a.enum,s.enum];j(!!m&&(!i||!F(i,m)),d,"枚举集合变更",s.enum,a.enum)}for(let i of["minimum","maximum","minLength","maxLength","minItems","maxItems"]){let m=i.startsWith("min"),k=m?-1/0:1/0,q=s[i]??k,v=a[i]??k;q!==v&&j(m===p?q<v:q>v,d+"."+i,"边界条件变更",s[i],a[i])}for(let i of["pattern","exclusiveMinimum","exclusiveMaximum","format","uniqueItems","multipleOf","const","readOnly","writeOnly","additionalProperties","discriminator"])R(s[i],a[i])||I(d+"."+i,s[i],a[i]);(s.items!==void 0||a.items!==void 0)&&T(s.items??{},a.items??{},d+"[]");let M=s.properties??{},B=a.properties??{};for(let i of new Set([...J(M,B),...s.required??[],...a.required??[]])){let m=!!s.required?.includes(i),k=!!a.required?.includes(i),q=d+"."+i,v=E(M,i),L=E(B,i);if((p?"readOnly":"writeOnly")in(L||v||{})&&(L||v)[p?"readOnly":"writeOnly"]){R(v,L)||I(q,v,L);continue}m!==k&&j(p?k:m,q,k?"字段改为必填":"撤销必填保证",m?"必填":v?"可选":"未声明",k?"必填":L?"可选":"未声明"),v!==void 0&&L!==void 0?T(v,L,q):m===k&&(v!==void 0?O(p&&a.additionalProperties!==!1?"review":p?"break":"review",q,"移除字段","核对未知字段处理和前端是否依赖这个值。",v):L!==void 0&&O(m?"review":"info",q,"新增字段","确认调用方允许扩展属性。",void 0,L))}}function Z(f,b,d,p){let w=W(f,b,d);if(!w)return;let[c,s]=w;p&&!c.required&&s.required&&O("break",d,"请求体变为必填","保留无请求体调用的默认行为。",!1,!0);for(let a of J(c.content,s.content)){let T=E(c.content,a),j=E(s.content,a),u=d+" "+a;!T||!j?O(j?p?"info":"review":"break",u,j?"新增媒体类型":"移除媒体类型","检查 Accept 与 Content-Type 协商。",T,j):z(T.schema??{},j.schema??{},u,p)}}let _=new Set;for(let f of J(n.paths,o.paths)){if(!f.startsWith("/"))continue;r=f;let b=W(E(n.paths,f)??{},E(o.paths,f)??{},f);if(!b)continue;let[d,p]=b;for(let w of ce){let a=function(u,h,y){let M=new Map;for(let B of[...h.parameters??[],...y.parameters??[]]){let i=V(u,B);if(!i){I("parameter",B,void 0);continue}M.set(i.in+"."+(i.in==="header"?String(i.name).toLowerCase():i.name),i)}return M};var le=a;let c=d[w],s=p[w];if(!c&&!s)continue;if(r=w.toUpperCase()+" "+f,_.add(r),!c||!s){O(s?"info":"break","operation",s?"新增接口":"移除接口",s?"为新接口添加示例与权限测试。":"先标记废弃并保留过渡期，跟踪调用量。",c?.operationId??(c?r:void 0),s?.operationId??(s?r:void 0));continue}R(c.security??n.security,s.security??o.security)||I("security",c.security??n.security,s.security??o.security);let T=a(n,d,c),j=a(o,p,s);for(let u of new Set([...T.keys(),...j.keys()])){let h=T.get(u),y=j.get(u);y?!h?.required&&y.required?O("break",u,"请求参数变为必填","允许参数缺省并提供默认值。",h?"可选":"未声明","必填"):(!h||h.required&&!y.required)&&O("info",u,"允许可选参数","保留默认行为。",h?"必填":"未声明","可选"):O("review",u,"移除请求参数","核对旧请求的处理行为。",h),h&&y&&z(h.schema??{},y.schema??{},u,!0)}c.requestBody&&!s.requestBody?I("body",c.requestBody,void 0):s.requestBody&&Z(c.requestBody??{},s.requestBody,"body",!0);for(let u of J(c.responses,s.responses)){let h=E(c.responses,u),y=E(s.responses,u);!h||!y?O(!y&&u.startsWith("2")?"break":"review","response "+u,y?"新增响应状态":"移除响应状态","确认调用方能处理新的状态分支。",h?.description,y?.description):Z(h,y,"response "+u,!1)}}}let ee={break:0,review:1,info:2};return{total:_.size,changes:A.sort((f,b)=>ee[f.rank]-ee[b.rank])}}var U={break:"不兼容",review:"待确认",info:"提示"};function se(e){let t=n=>n.replace(/[|<>\r\n`]/g," ");return["# SpecTurn","",e.total+" 个接口 · "+e.changes.length+" 项变化","","| 级别 | 接口 | 位置 | 变更 | 建议 |","|---|---|---|---|---|",...e.changes.map(n=>[U[n.rank],n.api,n.field,n.what,n.why].map(t).join(" | "))].join(`
+`)+`
+`}var l=e=>document.getElementById(e);function Q(e,t,n="text/plain"){let o=document.createElement("a");o.href=URL.createObjectURL(new Blob([t],{type:n})),o.download=e,o.click(),setTimeout(()=>URL.revokeObjectURL(o.href),2e3)}var S=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");var C=[...G],P=["Soundwave","Soundwave"],D=K(C[0],C[1]),H="all",$=0,oe=0,X=l("query"),N=l("file"),ie=e=>`<span class="flag ${e.rank}">${U[e.rank]}</span>`;function x(){let e=D.changes,t=r=>e.filter(g=>r==="all"||g.rank===r).length;l("summary").innerHTML=`共检查 <b>${D.total}</b> 个接口，发现 <b>${e.length}</b> 项变化　<span class="flag ${t("break")?"break":"info"}">${t("break")?"建议阻止合并":t("review")?"建议复核":"未检出阻断"}</span>`;for(let[r,g]of["left","right"].entries())l(g).innerHTML=`<small>${r?"CANDIDATE":"BASELINE"}　 ↥</small><b>${S(P[r])} · ${S(C[r].info?.version??"?")}</b>`;l("chips").innerHTML=Object.entries({all:"全部",...U}).map(([r,g])=>`<button aria-pressed="${H===r}" data-r="${r}">${g}　${t(r)}</button>`).join(""),l("chips").querySelectorAll("button").forEach(r=>r.onclick=()=>{H=r.dataset.r,$=-1,x()});let n=e.map((r,g)=>({c:r,i:g})).filter(({c:r})=>(H==="all"||H===r.rank)&&[r.api,r.field,r.what].join(" ").toLowerCase().includes(X.value.toLowerCase().trim()));n.some(r=>r.i===$)||($=n[0]?.i??-1),l("list").innerHTML=n.map(({c:r,i:g})=>`<button aria-current="${g===$}" data-i="${g}"><div>${ie(r)}<strong>${S(r.what)}</strong></div><code>${S(r.api)}</code><span class="field">${S(r.field)}</span></button>`).join("")||"<p>没有匹配的变化</p>",l("list").querySelectorAll("button").forEach(r=>r.onclick=()=>{$=Number(r.dataset.i),x(),l("list").querySelector("[aria-current=true]")?.focus({preventScroll:!0}),innerWidth<790&&l("detail").scrollIntoView({behavior:"smooth"})});let o=e[$];if(!o){l("detail").innerHTML="<p>当前筛选下没有变更项。</p>";return}let A=(r,g)=>`<div class="snippet"><small>${g?"＋　CANDIDATE":"−　BASELINE"}</small><pre>${S(JSON.stringify(r,null,2)??"未声明")}</pre></div>`;l("detail").innerHTML=`<div class="topic">${ie(o)}<small>CHANGE　${String($+1).padStart(2,"0")} / ${e.length}</small></div>
+ <h2>${S(o.what)}</h2><code>${S(o.api)}</code><div class="crumb">↳　${S(o.field)}</div>
+ <div class="diff">${A(o.before,0)+A(o.after,1)}</div>
+ <div class="advice"><b>处理建议</b><p>${S(o.why)}</p></div>
+ <div class="nav"><button id="prev" ${$===n[0].i?"disabled":""}>← 上一项</button><button id="next" ${$===n.at(-1)?.i?"disabled":""}>下一项 →</button></div>`;for(let[r,g]of["prev","next"].entries())l(g).onclick=()=>{$=n[n.findIndex(O=>O.i===$)+r*2-1].i,x(),l("list").querySelector("[aria-current=true]")?.scrollIntoView({block:"nearest"})}}function Y(e,t){D=K(e[0],e[1]),C=e,P=t,$=0,H="all",X.value="",l("error").textContent="",l("list").scrollTop=0,x()}async function ae(e,t){try{if(e.size>8e6)throw Error("单个文件上限 8 MB");let n=JSON.parse(await e.text());Y(C.with(t,n),P.with(t,e.name))}catch(n){l("error").textContent="载入失败，保留原比较结果。"+String(n.message)}}for(let[e,t]of["left","right"].entries())l(t).onclick=()=>{oe=e,N.click()},l(t).ondragover=n=>n.preventDefault(),l(t).ondrop=n=>{n.preventDefault();let o=n.dataTransfer?.files[0];o&&ae(o,e)};N.onchange=()=>{N.files?.[0]&&ae(N.files[0],oe),N.value=""};l("reset").onclick=()=>Y([...G],["Soundwave","Soundwave"]);l("swap").onclick=()=>Y([...C].reverse(),[...P].reverse());l("json").onclick=()=>Q("spec-turn.json",JSON.stringify(D,null,2),"application/json");l("md").onclick=()=>Q("spec-turn.md",se(D));X.oninput=x;x();})();
+</script>
+  </body>
+</html>

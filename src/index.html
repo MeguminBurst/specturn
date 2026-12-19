@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>SpecTurn · 接口变更审查</title>
+    <!--css-->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong><i>⇄</i> SpecTurn</strong><span class="muted">API CHANGE REVIEW</span>
+        <div class="push"></div>
+        <button id="reset">恢复示例</button><button id="json">导出 JSON</button
+        ><button class="solid" id="md">↓　下载报告</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>RELEASE CHECK　 /　 OPENAPI 3</small>
+          <h1>接口变更审查</h1>
+          <span id="summary"></span>
+        </div>
+        <div class="pair">
+          <button id="left" title="载入基线 JSON"></button
+          ><button id="swap" aria-label="交换版本">⇄</button
+          ><button id="right" title="载入候选 JSON"></button>
+        </div>
+      </section>
+      <input type="file" accept=".json,application/json" hidden id="file" />
+      <div role="alert" id="error"></div>
+      <div class="filters">
+        <div id="chips"></div>
+        <input id="query" type="search" placeholder="搜索接口或字段…" aria-label="搜索接口或字段" />
+      </div>
+      <div class="split">
+        <aside id="list"></aside>
+        <article id="detail"></article>
+      </div>
+      <footer>
+        仅在本机处理 JSON　 ·　 点击版本卡片选择文件，或拖放到对应位置　 ·　
+        规则覆盖常见变化，合并前仍需复核
+      </footer>
+    </main>
+    <!--app-->
+  </body>
+</html>
